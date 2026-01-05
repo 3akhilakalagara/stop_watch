@@ -1,0 +1,86 @@
+body {
+    height: 100vh;
+    background: radial-gradient(circle, #0f2027, #000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    font-family: 'Orbitron', monospace;
+}
+
+/* Single-word title */
+.title {
+    font-size: 42px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* Sand timer */
+#sand {
+    display: inline-block;
+    color: #ffcc66;
+    text-shadow: 0 0 5px #ffcc66;
+}
+
+/* Slow flip + glow pulse */
+.flip {
+    animation: sandFlip 4s ease-in-out infinite;
+}
+
+/* Keyframes for flip + glow */
+@keyframes sandFlip {
+    0% {
+        transform: rotate(0deg);
+        text-shadow: 0 0 5px #ffcc66;
+    }
+    40% {
+        transform: rotate(0deg);
+        text-shadow: 0 0 10px #ffcc66;  /* glow starts before flip */
+    }
+    50% {
+        transform: rotate(180deg);
+        text-shadow: 0 0 20px #ffcc66;  /* peak glow while upside-down */
+    }
+    90% {
+        transform: rotate(180deg);
+        text-shadow: 0 0 10px #ffcc66;  /* glow fades */
+    }
+    100% {
+        transform: rotate(360deg);
+        text-shadow: 0 0 5px #ffcc66;   /* back to normal */
+    }
+}
+
+
+/* Time display */
+.time {
+    font-size: 56px;
+    color: #00ffff;
+    letter-spacing: 4px;
+
+}
+
+/* Buttons (unchanged) */
+.controls {
+    display: flex;
+    gap: 18px;
+}
+
+.btn {
+    width: 90px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.start { background: linear-gradient(145deg, #00ff99, #009966); }
+.stop  { background: linear-gradient(145deg, #ff6666, #cc0000); }
+.reset { background: linear-gradient(145deg, #cccccc, #888888); }
+
+.btn:active {
+    transform: scale(0.95);
+}
